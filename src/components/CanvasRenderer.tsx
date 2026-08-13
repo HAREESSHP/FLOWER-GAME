@@ -217,7 +217,7 @@ const CanvasRenderer = forwardRef<CanvasHandle, CanvasRendererProps>(({ videoRef
         drawLine(5, 9); drawLine(9, 13); drawLine(13, 17); drawLine(0, 17);
 
         // Draw points
-        landmarks.forEach(lm => {
+        landmarks.forEach((lm: {x: number, y: number, z?: number}) => {
           ctx.beginPath();
           ctx.arc((1 - lm.x) * canvas.width, lm.y * canvas.height, 3, 0, Math.PI * 2);
           ctx.fill();

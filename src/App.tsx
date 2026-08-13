@@ -11,7 +11,7 @@ function App() {
   const [hasStarted, setHasStarted] = useState(false);
   const [flowerCount, setFlowerCount] = useState(0);
   const [isRecording, setIsRecording] = useState(false);
-  
+
   const { videoRef, error: webcamError, startWebcam } = useWebcam();
   const { isHandTrackingReady, detectHands } = useHandTracking(videoRef);
   const canvasRendererRef = useRef<CanvasHandle>(null);
@@ -86,7 +86,7 @@ function App() {
       {/* Welcome Screen */}
       <AnimatePresence>
         {!hasStarted && (
-          <motion.div 
+          <motion.div
             className="welcome-screen"
             initial={{ opacity: 1 }}
             exit={{ opacity: 0, scale: 1.1, filter: 'blur(10px)' }}
@@ -100,7 +100,7 @@ function App() {
               >
                 <h1 className="welcome-title">🌸 To My Queen ❤️</h1>
               </motion.div>
-              
+
               <motion.div
                 initial={{ y: 20, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
@@ -108,7 +108,7 @@ function App() {
               >
                 <p className="welcome-subtitle">Every flower blooms because of you.</p>
               </motion.div>
-              
+
               <motion.div
                 initial={{ y: 20, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
@@ -119,7 +119,7 @@ function App() {
                 </button>
               </motion.div>
             </div>
-            
+
             {/* Soft animated background elements */}
             <motion.div
               style={{
@@ -170,7 +170,7 @@ function App() {
           )}
 
           {/* Canvas Overlay */}
-          <CanvasRenderer 
+          <CanvasRenderer
             ref={canvasRendererRef}
             videoRef={videoRef}
             detectHands={detectHands}
@@ -186,8 +186,8 @@ function App() {
             </div>
 
             <div className="controls-bottom">
-              <div 
-                className="icon-btn clickable" 
+              <div
+                className="icon-btn clickable"
                 style={{ width: 'auto', padding: '0 20px', gap: '8px' }}
                 onClick={handleSaveImage}
                 title="Capture Photo"
@@ -195,17 +195,17 @@ function App() {
                 <Camera size={24} />
                 <span style={{ fontWeight: 600 }}>Capture</span>
               </div>
-              
-              <div 
-                className={`icon-btn record-btn clickable ${isRecording ? 'recording' : ''}`} 
+
+              <div
+                className={`icon-btn record-btn clickable ${isRecording ? 'recording' : ''}`}
                 onClick={handleToggleRecording}
                 title={isRecording ? "Stop Recording" : "Record Video"}
               >
                 {isRecording ? <StopCircle size={28} color="white" /> : <Video size={24} color="white" />}
               </div>
-              
-              <div 
-                className="icon-btn clickable" 
+
+              <div
+                className="icon-btn clickable"
                 onClick={handleClear}
                 title="Clear Garden"
               >

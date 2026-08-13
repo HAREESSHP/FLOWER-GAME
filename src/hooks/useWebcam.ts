@@ -25,10 +25,11 @@ export function useWebcam() {
   };
 
   useEffect(() => {
+    const videoElement = videoRef.current;
     return () => {
       // Cleanup stream on unmount
-      if (videoRef.current && videoRef.current.srcObject) {
-        const stream = videoRef.current.srcObject as MediaStream;
+      if (videoElement && videoElement.srcObject) {
+        const stream = videoElement.srcObject as MediaStream;
         stream.getTracks().forEach(track => track.stop());
       }
     };
