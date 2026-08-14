@@ -7,7 +7,7 @@
   color: rgba(255, 255, 255, 0.87);
   background-color: #000000;
 
-  font-synthesizes: none;
+  font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -149,6 +149,7 @@ body {
   font-weight: 700;
   background: linear-gradient(to right, #ff719a, #ffb199);
   -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
